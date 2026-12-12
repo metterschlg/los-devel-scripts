@@ -1,5 +1,5 @@
 #!/bin/sh
-# November 2026 Android & LineageOS security patches
+# December 2026 Android & LineageOS security patches
 
 export BASEDIR=~/android/lineage-20.0/
 
@@ -27,14 +27,14 @@ export GIT_EDITOR='true git commit'
 cd $BASEDIR
 
 # April & May & June 2025 & August 2025 & September 2025 & December 2025 & May 2026
-# & June 2026 & September 2026 & October 2026 & November 2026
+# & June 2026 & September 2026 & October 2026 & November 2026 & December 2026
 merge_upstream frameworks/base
 # April & May & June 2025 & September 2025 & November 2025 & December 2025 & June 2026
 # & September 2026 & November 2026
 merge_upstream packages/modules/Bluetooth
 # May 2025 & September 2025 & November 2026
 merge_upstream packages/modules/Wifi
-# June 2025 & September 2025 & May 2026 & September 2026 & November 2026
+# June 2025 & September 2025 & May 2026 & September 2026 & November 2026 & December 2026
 merge_upstream frameworks/av
 # June 2025
 merge_upstream packages/modules/Connectivity
@@ -42,7 +42,7 @@ merge_upstream packages/modules/Connectivity
 merge_upstream packages/apps/Nfc
 # September 2025 & December 2025 & May 2026 & October 2026 & November 2026
 merge_upstream frameworks/opt/telephony
-# September 2025 & December 2025 & May 2026 & November 2026
+# September 2025 & December 2025 & May 2026 & November 2026 & December 2026
 merge_upstream frameworks/native
 # May 2026 & October 2026
 merge_upstream vendor/lineage
@@ -51,11 +51,11 @@ merge_upstream vendor/lineage
 source build/envsetup.sh
 
 # April & May & June & September & December 2025 & June 2026 & September 2026
-# & October 2026 own fork tracking
+# & October 2026 & December 2026 own fork tracking
 echo -e "\n=== LineageOS fork tracking updates ==="
 cat <<EOF>/tmp/manifests.patch
 diff --git a/default.xml b/default.xml
-index 7dfed8f..af6350b 100644
+index 7dfed8f..c1556cb 100644
 --- a/default.xml
 +++ b/default.xml
 @@ -82,7 +82,7 @@
@@ -190,8 +190,12 @@ index 7dfed8f..af6350b 100644
    <project path="packages/services/Mms" name="LineageOS/android_packages_services_Mms" groups="pdk-cw-fs,pdk-fs" />
    <project path="packages/services/Mtp" name="platform/packages/services/Mtp" groups="pdk-cw-fs,pdk-fs" remote="aosp" />
    <project path="packages/services/Telecomm" name="LineageOS/android_packages_services_Telecomm" groups="pdk-cw-fs,pdk-fs" />
-@@ -1043,7 +1043,7 @@
-   <project path="system/gsid" name="platform/system/gsid" groups="pdk" remote="aosp" />
+@@ -1040,10 +1040,10 @@
+   <project path="system/dmesgd" name="platform/system/dmesgd" groups="pdk" remote="aosp" />
+   <project path="system/extras" name="LineageOS/android_system_extras" groups="pdk" />
+   <project path="system/gatekeeper" name="platform/system/gatekeeper" groups="pdk" remote="aosp" />
+-  <project path="system/gsid" name="platform/system/gsid" groups="pdk" remote="aosp" />
++  <project path="system/gsid" name="LineageOS/android_system_gsid" groups="pdk" />
    <project path="system/hardware/interfaces" name="platform/system/hardware/interfaces" groups="pdk" remote="aosp" />
    <project path="system/hwservicemanager" name="platform/system/hwservicemanager" groups="pdk" remote="aosp" />
 -  <project path="system/incremental_delivery" name="platform/system/incremental_delivery" groups="pdk" remote="aosp" />
@@ -235,7 +239,6 @@ resync_repo external/aac
 resync_repo external/expat
 resync_repo external/freetype
 resync_repo external/libhevc
-resync_repo external/libjpeg-turbo
 resync_repo external/libpng
 resync_repo external/sqlite
 resync_repo external/tremolo
@@ -248,6 +251,8 @@ resync_repo packages/modules/IntentResolver
 resync_repo packages/services/BuiltInPrintService
 resync_repo packages/services/Car
 resync_repo packages/services/Iwlan
+resync_repo system/apex
+resync_repo system/gsid
 resync_repo system/incremental_delivery
 resync_repo system/libufdt
 resync_repo system/nfc
@@ -264,7 +269,7 @@ index 924f81b..6c93aee 100644
      #  It must match one of the Android Security Patch Level strings of the Public Security Bulletins.
      #  If there is no $PLATFORM_SECURITY_PATCH set, keep it empty.
 -    PLATFORM_SECURITY_PATCH := 2026-02-01
-+    PLATFORM_SECURITY_PATCH := 2026-11-01
++    PLATFORM_SECURITY_PATCH := 2026-12-01
  endif
 
  include $(BUILD_SYSTEM)/version_util.mk
