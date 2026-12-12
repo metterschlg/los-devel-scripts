@@ -1,5 +1,5 @@
 #!/bin/sh
-# November 2026 Android & LineageOS security patches
+# December 2026 Android & LineageOS security patches
 
 export BASEDIR=~/android/lineage-21.0/
 
@@ -27,9 +27,9 @@ export GIT_EDITOR='true git commit'
 cd $BASEDIR
 
 # April & May & June & August & September & December 2025 & March 2026 & April 2026 & May 2026 & June 2026
-# & September 2026 & October 2026 & November 2026
+# & September 2026 & October 2026 & November 2026 & December 2026
 merge_upstream frameworks/base
-# April 2025 & September 2025 & December 2025 & March 2026 & November 2026
+# April 2025 & September 2025 & December 2025 & March 2026 & November 2026 & December 2926
 merge_upstream frameworks/native
 # September 2025 & December 2025 & May 2026 & September 2026 & October 2026 & November 2026
 merge_upstream frameworks/opt/telephony
@@ -39,7 +39,7 @@ merge_upstream packages/modules/Bluetooth
 merge_upstream packages/services/Telephony
 # June 2025 & September 2025
 merge_upstream art
-# June 2025 & September 2025 & March 2026 & September 2026 & November 2026
+# June 2025 & September 2025 & March 2026 & September 2026 & November 2026 & December 2026
 merge_upstream frameworks/av
 # August 2025 & September 2025 & December 2025 & May 2026 & October 2026
 merge_upstream vendor/lineage
@@ -87,10 +87,13 @@ merge_upstream packages/apps/Nfc
 #  packages/modules/NeuralNetworks
 #  packages/services/Iwlan
 #  system/ca-certificates
+# December 2026 - track LineageOS forks for
+#  system/apex
+#  system/gsid
 echo -e "\n=== LineageOS fork tracking updates ==="
 cat <<EOF>/tmp/manifest.patch
 diff --git a/default.xml b/default.xml
-index 4803dd4..d8ea06a 100644
+index 4803dd4..64b8ba2 100644
 --- a/default.xml
 +++ b/default.xml
 @@ -83,7 +83,7 @@
@@ -242,7 +245,12 @@ index 4803dd4..d8ea06a 100644
    <project path="packages/services/Mms" name="LineageOS/android_packages_services_Mms" groups="pdk-cw-fs,pdk-fs" />
    <project path="packages/services/Mtp" name="platform/packages/services/Mtp" groups="pdk-cw-fs,pdk-fs" remote="aosp" />
    <project path="packages/services/Telecomm" name="LineageOS/android_packages_services_Telecomm" groups="pdk-cw-fs,pdk-fs" />
-@@ -1206,7 +1206,7 @@
+@@ -1202,34 +1202,34 @@
+   <project path="prebuilts/vndk/v33" name="platform/prebuilts/vndk/v33" groups="pdk" clone-depth="1" remote="aosp" />
+   <project path="prebuilts/vndk/v34" name="platform/prebuilts/vndk/v34" groups="pdk" clone-depth="1" remote="aosp" />
+   <project path="sdk" name="platform/sdk" groups="pdk-cw-fs,pdk-fs" remote="aosp" />
+-  <project path="system/apex" name="platform/system/apex" groups="pdk" remote="aosp" />
++  <project path="system/apex" name="LineageOS/android_system_apex" groups="pdk" />
    <project path="system/authgraph" name="platform/system/authgraph" groups="pdk" remote="aosp" />
    <!--<project path="system/bpf" name="LineageOS/android_system_bpf" groups="pdk" />-->
    <project path="system/bpfprogs" name="platform/system/bpfprogs" groups="pdk" remote="aosp" />
@@ -251,8 +259,11 @@ index 4803dd4..d8ea06a 100644
    <project path="system/chre" name="platform/system/chre" groups="pdk" remote="aosp" />
    <project path="system/connectivity/wificond" name="platform/system/connectivity/wificond" groups="pdk" remote="aosp" />
    <!--<project path="system/core" name="LineageOS/android_system_core" groups="pdk" />-->
-@@ -1216,20 +1216,20 @@
-   <project path="system/gsid" name="platform/system/gsid" groups="pdk" remote="aosp" />
+   <project path="system/dmesgd" name="platform/system/dmesgd" groups="pdk" remote="aosp" />
+   <project path="system/extras" name="LineageOS/android_system_extras" groups="pdk" />
+   <project path="system/gatekeeper" name="platform/system/gatekeeper" groups="pdk" remote="aosp" />
+-  <project path="system/gsid" name="platform/system/gsid" groups="pdk" remote="aosp" />
++  <project path="system/gsid" name="LineageOS/android_system_gsid" groups="pdk" />
    <project path="system/hardware/interfaces" name="platform/system/hardware/interfaces" groups="pdk,sysui-studio" remote="aosp" />
    <project path="system/hwservicemanager" name="platform/system/hwservicemanager" groups="pdk" remote="aosp" />
 -  <project path="system/incremental_delivery" name="platform/system/incremental_delivery" groups="pdk" remote="aosp" />
@@ -309,7 +320,6 @@ EOF
 git -C .repo/manifests apply /tmp/manifest.patch
 resync_repo external/aac
 resync_repo external/cldr
-#resync_repo external/dng_sdk
 resync_repo external/expat
 resync_repo external/freetype
 resync_repo external/icu
@@ -326,7 +336,9 @@ resync_repo packages/modules/NeuralNetworks
 resync_repo packages/modules/Virtualization
 resync_repo packages/services/BuiltInPrintService
 resync_repo packages/services/Iwlan
+resync_repo system/apex
 resync_repo system/ca-certificates
+resync_repo system/gsid
 resync_repo system/incremental_delivery
 resync_repo system/libfmq
 resync_repo system/libufdt
