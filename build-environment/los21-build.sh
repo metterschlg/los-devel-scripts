@@ -36,6 +36,22 @@ source los21ul-fixes.sh
 curl -o /tmp/hardware_samsung.diff https://raw.githubusercontent.com/retiredtab/LineageOS-build-manifests/main/21/exynos5433/hardware_samsung.diff
 cd hardware/samsung/
 patch -p1 < /tmp/hardware_samsung.diff
+cat <<EOF> /tmp/hardware_samsung_fingerprint.patch
+diff --git a/aidl/fingerprint/Session.h b/aidl/fingerprint/Session.h
+index cc91831..542997f 100644
+--- a/aidl/fingerprint/Session.h
++++ b/aidl/fingerprint/Session.h
+@@ -14,7 +14,7 @@
+ #include "LegacyHAL.h"
+ #include "LockoutTracker.h"
+ 
+-#define FINGERPRINT_DATA_DIR "/data/vendor/biometrics/fp/User_%d/"
++#define FINGERPRINT_DATA_DIR "/data/biometrics/fp/User_%d/"
+ 
+ using ::aidl::android::hardware::biometrics::common::ICancellationSignal;
+ using ::aidl::android::hardware::biometrics::common::OperationContext;
+EOF
+git apply /tmp/hardware_samsung_fingerprint.patch
 croot
 curl -o /tmp/hardware_samsung_slsi_exynos.diff https://raw.githubusercontent.com/retiredtab/LineageOS-build-manifests/main/21/exynos5420/hardware_samsung_slsi_exynos.diff
 cd hardware/samsung_slsi/exynos/
