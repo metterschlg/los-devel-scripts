@@ -57,10 +57,6 @@ curl -o /tmp/hardware_samsung_slsi_exynos.diff https://raw.githubusercontent.com
 cd hardware/samsung_slsi/exynos/
 patch -p1 < /tmp/hardware_samsung_slsi_exynos.diff
 croot
-curl -o /tmp/hardware_samsung_slsi_exynos5433.diff https://raw.githubusercontent.com/retiredtab/LineageOS-build-manifests/main/21/exynos5433/hardware_samsung_slsi_exynos5433.diff
-cd hardware/samsung_slsi/exynos5433
-patch -p1 < /tmp/hardware_samsung_slsi_exynos5433.diff
-croot
 curl -o /tmp/hardware_lineage_interfaces.diff https://raw.githubusercontent.com/retiredtab/LineageOS-build-manifests/main/21/UL-patches-2024/hardware_lineage_interfaces.diff
 cd hardware/lineage/interfaces
 patch -p1 < /tmp/hardware_lineage_interfaces.diff
